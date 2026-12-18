@@ -1,8 +1,8 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// GitHub Pages repository URL: https://ankush-nandal.github.io/Portfolio/
+// Render serves the app from the domain root. GitHub Pages needs the repository prefix.
 export default defineConfig({
   plugins: [react()],
-  base: '/Portfolio/'
+  base: process.env.GITHUB_PAGES === 'true' ? '/Portfolio/' : '/',
 })
