@@ -28,3 +28,26 @@ img, svg, canvas, video { max-width: 100%; }
   .hero-copy, .about-card, .timeline-content, .project-card, .contact-panel { min-width: 0; overflow-wrap: anywhere; }
   .hero-social { flex-wrap: wrap; }
 }
+
+
+/* Performance and readability refinements — preserve the original visual design. */
+@media (max-width: 680px) {
+  .hero-description { font-size: 13px; line-height: 1.85; }
+  .about-card p { font-size: 13px; }
+  .timeline-content li { font-size: 12px; line-height: 1.8; }
+  .contact-links a { overflow-wrap: anywhere; }
+  .glass { backdrop-filter: blur(8px); }
+}
+
+/* Defer off-screen section rendering to reduce the initial page workload. */
+@supports (content-visibility: auto) {
+  .about, .skills, .experience, .labs, .credentials, .contact {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 760px;
+  }
+}
+
+@media (hover: none) {
+  .skill-card:hover, .project-card:hover, .credential-card:hover,
+  .button-primary:hover { transform: none; }
+}
