@@ -81,8 +81,39 @@ function OrbitalNetwork() {
   </group>
 }
 
+class SceneErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props)
+    this.state = { hasError: false }
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+
+  componentDidCatch(error) {
+    console.warn('3D scene unavailable; showing the static fallback instead.', error)
+  }
+
+  render() {
+    if (this.state.hasError) return this.props.fallback
+    return this.props.children
+  }
+}
+
+function SceneFallback() {
+  return <div className="scene-fallback" role="img" aria-label="Abstract secure network illustration">
+    <div className="fallback-orbit fallback-orbit-one" />
+    <div className="fallback-orbit fallback-orbit-two" />
+    <div className="fallback-core"><ShieldCheck size={48} /></div>
+    <span className="fallback-node node-one" /><span className="fallback-node node-two" />
+    <span className="fallback-node node-three" /><span className="fallback-node node-four" />
+  </div>
+}
+
 function NetworkScene() {
   return <div className="scene">
+    <SceneErrorBoundary fallback={<SceneFallback />}>
     <Canvas camera={{ position: [0, 0, 5.8], fov: 42 }} dpr={[1, 1.6]}>
       <ambientLight intensity={0.7} />
       <pointLight position={[3, 3, 4]} intensity={30} color="#c084fc" />
@@ -95,6 +126,7 @@ function NetworkScene() {
       </Suspense>
       <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.35} />
     </Canvas>
+    </SceneErrorBoundary>
   </div>
 }
 
