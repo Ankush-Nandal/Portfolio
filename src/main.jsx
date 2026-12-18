@@ -25,9 +25,9 @@ function OrbitalNetwork() {
   const group = useRef()
   const points = useMemo(() => {
     const arr = []
-    for (let i = 0; i < 34; i++) {
-      const phi = Math.acos(-1 + (2 * i) / 34)
-      const theta = Math.sqrt(34 * Math.PI) * phi
+    for (let i = 0; i < 26; i++) {
+      const phi = Math.acos(-1 + (2 * i) / 26)
+      const theta = Math.sqrt(26 * Math.PI) * phi
       arr.push(new THREE.Vector3(
         1.55 * Math.cos(theta) * Math.sin(phi),
         1.55 * Math.sin(theta) * Math.sin(phi),
@@ -114,17 +114,17 @@ function SceneFallback() {
 function NetworkScene() {
   return <div className="scene">
     <SceneErrorBoundary fallback={<SceneFallback />}>
-    <Canvas camera={{ position: [0, 0, 5.8], fov: 42 }} dpr={[1, 1.6]}>
+    <Canvas camera={{ position: [0, 0, 5.8], fov: 42 }} dpr={[1, 1.25]} gl={{ powerPreference: 'low-power', antialias: false }} performance={{ min: 0.55 }}>
       <ambientLight intensity={0.7} />
       <pointLight position={[3, 3, 4]} intensity={30} color="#c084fc" />
       <pointLight position={[-3, -2, 1]} intensity={16} color="#7c3aed" />
       <Suspense fallback={null}>
-        <Stars radius={55} depth={28} count={900} factor={2.1} saturation={0} fade speed={0.4} />
+        <Stars radius={55} depth={28} count={480} factor={1.8} saturation={0} fade speed={0.25} />
         <Float speed={1.15} rotationIntensity={0.18} floatIntensity={0.22}>
           <OrbitalNetwork />
         </Float>
       </Suspense>
-      <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.35} />
+      <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.22} />
     </Canvas>
     </SceneErrorBoundary>
   </div>
