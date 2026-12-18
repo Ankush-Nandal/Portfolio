@@ -304,7 +304,7 @@ function App() {
           {credentials.map((c, i) => {
             const Icon = c.icon
             return <article className="credential-card glass" key={c.title}>
-              <div className="credential-icon"><Icon size={21} /></div><div><span className="credential-number">0{i + 1}</span><h3>{c.title}</h3><p>{c.detail}</p></div>
+              {i === 0 && <a className="credential-badge-link" href="https://www.credly.com/badges/d11f9298-50fd-45ef-a3b4-5fae94bd8fae/" target="_blank" rel="noreferrer" aria-label="Verify Cisco Certified Specialist Security Core badge on Credly"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQm4nXi61WZQlD-p6yzKpAVib3lKxRL2lNVCpAf902m7g&s=10" alt="Cisco Certified Specialist – Security Core badge" loading="lazy" /></a>}<div className="credential-icon"><Icon size={21} /></div><div><span className="credential-number">0{i + 1}</span><h3>{c.title}</h3><p>{c.detail}</p>{i === 0 && <a className="credential-verify-link" href="https://www.credly.com/badges/d11f9298-50fd-45ef-a3b4-5fae94bd8fae/" target="_blank" rel="noreferrer">Verify on Credly <ExternalLink size={12} /></a>}</div>
             </article>
           })}
         </div>
