@@ -10,6 +10,7 @@ import {
   Cpu, Radar, Cable, Globe2, ChevronRight
 } from 'lucide-react'
 import './styles.css'
+import { ShieldScene, GlobeScene, TopologyScene } from './CyberScenes'
 
 const profile = {
   name: 'Ankush Nandal',
@@ -228,7 +229,7 @@ function App() {
         </div>
         <div className="hero-visual">
           <div className="visual-label label-top"><span className="label-dot" /> SECURE NETWORK / ONLINE</div>
-          <NetworkScene />
+          <ShieldScene />
           <div className="visual-label label-bottom"><span>ISE</span><span>802.1X</span><span>AAA</span><span>RADIUS</span></div>
           <div className="orbit-caption"><span className="caption-line" /> AUTHENTICATE · AUTHORIZE · CONNECT</div>
         </div>
@@ -244,7 +245,7 @@ function App() {
             <p>My work focuses on network authentication, authorization, endpoint profiling, access control and troubleshooting enterprise network connectivity issues. I also work with ITSM processes, incident management, ticket handling and SLA compliance.</p>
             <p>I hold the Cisco Certified Specialist – Security Core credential (350-701 SCOR) and have a foundation in enterprise networking built through practical training and lab work.</p>
           </div>
-          <div className="about-stats">
+          <div className="about-globe-panel glass"><div className="scene-caption">GLOBAL CONNECTIVITY / SECURE ROUTING</div><GlobeScene /><div className="scene-caption scene-caption-bottom">NODES · PATHS · ENCRYPTED LINKS</div></div><div className="about-stats">
             <div className="stat-card"><span className="stat-number">ISE</span><span className="stat-label">Network Access Control</span></div>
             <div className="stat-card"><span className="stat-number">L2–L3</span><span className="stat-label">Networking foundations</span></div>
             <div className="stat-card"><span className="stat-number">SCOR</span><span className="stat-label">Cisco Security Core</span></div>
@@ -269,7 +270,7 @@ function App() {
 
       <section className="experience section-wrap" id="experience">
         <SectionHeading eyebrow="03 / EXPERIENCE" title={<>Built through <span>hands-on work.</span></>} text="Professional experience and practical training across enterprise networking and network security." />
-        <div className="timeline">
+        <div className="topology-panel glass"><div><span className="eyebrow"><span /> ENTERPRISE NETWORK MAP</span><h3>From edge to core.</h3><p>Routers · Switches · Firewalls · Endpoints</p></div><TopologyScene /></div><div className="timeline">
           {experiences.map((item, i) => <article className="timeline-item" key={item.role}>
             <div className="timeline-marker"><span /></div>
             <div className="timeline-content glass">
@@ -285,7 +286,7 @@ function App() {
 
       <section className="labs section-wrap" id="labs">
         <SectionHeading eyebrow="04 / SELECTED WORK" title={<>Networks in <span>practice.</span></>} text="Areas of hands-on operational work and lab-based learning drawn from my experience and training." />
-        <div className="project-grid">
+        <div className="command-strip glass"><div className="command-heading"><span className="pulse" /> SECURITY OPERATIONS / LIVE SIMULATION</div><div className="command-metrics"><div><b>98.7%</b><span>AUTH SUCCESS</span></div><div><b>1,284</b><span>SESSIONS</span></div><div><b>03</b><span>POLICY ALERTS</span></div><div><b>ONLINE</b><span>ISE STATUS</span></div></div><div className="command-log"><span>12:04:18</span> RADIUS ACCESS-ACCEPT <i>·</i> <span>12:04:22</span> ENDPOINT PROFILE MATCHED <i>·</i> <span>12:04:27</span> POLICY APPLIED</div></div><div className="project-grid">
           {projects.map((p, i) => {
             const Icon = p.icon
             return <article className="project-card glass" key={p.title}>
