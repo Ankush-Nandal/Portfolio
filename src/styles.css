@@ -12,3 +12,19 @@
 .fallback-orbit-two{width:min(86%,470px);transform:rotate(48deg) scaleY(.42);border-color:rgba(232,121,249,.38)}
 .fallback-node{position:absolute;width:12px;height:12px;border-radius:50%;background:#e9d5ff;box-shadow:0 0 18px #c084fc;z-index:3}
 .node-one{top:24%;left:26%}.node-two{top:30%;right:20%;background:#f0abfc}.node-three{bottom:24%;left:22%}.node-four{bottom:19%;right:27%;background:#f0abfc}
+
+
+/* Mobile viewport containment: prevent decorative/WebGL layers from widening the document. */
+html, body, #root { width: 100%; max-width: 100%; }
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+#root { position: relative; overflow-x: clip; }
+main, section, header, footer, .hero, .hero-copy, .hero-visual, .scene { min-width: 0; max-width: 100%; }
+img, svg, canvas, video { max-width: 100%; }
+@media (max-width: 680px) {
+  .hero-visual { width: 100%; overflow: clip; }
+  .scene, .scene canvas { width: 100% !important; max-width: 100% !important; }
+  .ambient { max-width: 100vw; }
+  .hero-copy, .about-card, .timeline-content, .project-card, .contact-panel { min-width: 0; overflow-wrap: anywhere; }
+  .hero-social { flex-wrap: wrap; }
+}
