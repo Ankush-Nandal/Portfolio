@@ -81,3 +81,5 @@ body{background:radial-gradient(ellipse at 78% 8%,rgba(8,145,178,.14),transparen
 @media(max-width:900px){.about-grid{grid-template-columns:1fr 1fr}.topology-panel{grid-template-columns:1fr 1.2fr}}
 @media(max-width:680px){.shield-scene{min-height:300px}.about-grid{grid-template-columns:1fr}.about-globe-panel{min-height:260px}.globe-scene{min-height:240px}.topology-panel{grid-template-columns:1fr;padding:18px;gap:0}.topology-scene{height:190px;min-height:190px}.command-strip{padding:17px}.command-metrics{grid-template-columns:1fr 1fr;row-gap:18px}.command-metrics b{font-size:19px}.command-log{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.cyber-canvas canvas{display:none}}
+
+@media(min-width:681px){.about-stats{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}}
